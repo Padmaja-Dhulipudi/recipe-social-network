@@ -1,80 +1,173 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+    --pink: #f6a6b2;
+    --deep-pink: #e98298;
+    --cream: #fff8e8;
+    --peach: #ffd6c2;
+    --sage: #b8cdb5;
+    --brown: #59443c;
+    --white: #fffdf9;
+}
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
-    background: #fff9f3;
-    color: #392b25;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    overflow-x: hidden;
 }
 
-header {
-    text-align: center;
-    padding: 35px 20px;
-    background: linear-gradient(135deg, #ff875e, #ffb36b);
-    color: white;
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
 }
 
-header h1 {
-    font-size: 38px;
-    margin-bottom: 5px;
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 3px 15px #59443c0d;
 }
 
-header p {
-    font-size: 15px;
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--deep-pink);
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--brown);
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--deep-pink);
 }
 
 .container {
-    max-width: 950px;
-    margin: 35px auto;
-    padding: 0 20px;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 22px;
 }
 
 .hero {
-    text-align: center;
-    padding: 45px 20px;
-    background: #ffe8d8;
-    border-radius: 20px;
-    margin-bottom: 30px;
+    min-height: 350px;
+    background: linear-gradient(120deg, #ffe0d3, #f9c8d0);
+    border-radius: 28px;
+    padding: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
 }
 
-.hero h2 {
-    font-size: 28px;
-    color: #a84e2d;
-    margin-bottom: 10px;
+.hero-text {
+    max-width: 570px;
+    position: relative;
+    z-index: 1;
 }
 
-.add-recipe, .recipes {
-    background: white;
-    padding: 25px;
-    border-radius: 18px;
-    margin-bottom: 30px;
-    box-shadow: 0 5px 20px #65452a12;
+.eyebrow {
+    color: #b96b77;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 62px);
+    line-height: 1.1;
+    margin: 15px 0;
+}
+
+.hero p {
+    line-height: 1.8;
+    max-width: 460px;
+    margin-bottom: 25px;
+}
+
+.hero-decoration {
+    font-size: 125px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.hero-button, .primary-button {
+    display: inline-block;
+    background: var(--deep-pink);
+    color: white;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 30px;
+    text-decoration: none;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.hero-button:hover, .primary-button:hover {
+    transform: translateY(-4px) scale(1.03);
+    background: #d96f87;
+    box-shadow: 0 8px 20px #e9829840;
+}
+
+.add-recipe, .recipes, .favorites {
+    background: var(--white);
+    padding: 32px;
+    border-radius: 24px;
+    margin-top: 35px;
+    box-shadow: 0 8px 25px #59443c0c;
 }
 
 h2 {
+    font-size: 27px;
+    margin: 10px 0;
+}
+
+.section-description {
+    color: #917d72;
     margin-bottom: 20px;
-    color: #a84e2d;
 }
 
 input, textarea {
     width: 100%;
-    padding: 13px;
-    margin-bottom: 15px;
-    border: 1px solid #ead8ca;
-    border-radius: 10px;
+    padding: 15px;
+    margin: 9px 0;
+    border: 1px solid #f0dfd4;
+    border-radius: 13px;
+    background: #fffcf8;
+    color: var(--brown);
     font-family: inherit;
     font-size: 14px;
     outline: none;
+    transition: 0.3s;
 }
 
 input:focus, textarea:focus {
-    border-color: #ff875e;
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px #f6a6b226;
 }
 
 textarea {
@@ -82,74 +175,179 @@ textarea {
     resize: vertical;
 }
 
-button {
-    background: #f07850;
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0 25px;
+}
+
+.filter-chip {
+    background: #fff0eb;
+    color: #986d60;
+    padding: 9px 18px;
+    border: 1px solid transparent;
+    border-radius: 25px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-chip:hover, .filter-chip.active {
+    background: var(--pink);
     color: white;
+    transform: translateY(-2px);
+}
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.recipe-card {
+    background: #fffaf5;
+    border: 1px solid #f4e5da;
+    border-radius: 20px;
+    padding: 17px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: appear 0.5s ease both;
+}
+
+.recipe-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px #59443c18;
+}
+
+.recipe-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 13px;
+}
+
+.recipe-card h3 {
+    color: #b96b77;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.recipe-card p {
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.recipe-card button {
     border: none;
-    padding: 13px 22px;
-    border-radius: 10px;
+    border-radius: 20px;
+    padding: 9px 14px;
+    margin: 8px 5px 0 0;
+    background: var(--peach);
+    color: var(--brown);
     font-family: inherit;
     font-weight: 600;
     cursor: pointer;
     transition: 0.3s;
 }
 
-button:hover {
-    background: #d95d38;
-    transform: translateY(-2px);
+.recipe-card button:hover {
+    background: var(--pink);
+    color: white;
 }
 
-#search {
-    margin-bottom: 20px;
+.doodle {
+    position: fixed;
+    font-size: 27px;
+    opacity: 0.65;
+    pointer-events: none;
+    z-index: -1;
+    animation: float 4s ease-in-out infinite;
 }
 
-.recipe-card {
-    background: #fff9f3;
-    padding: 18px;
-    border-radius: 14px;
-    margin-bottom: 18px;
-    border: 1px solid #f1dfd2;
+.doodle-one {
+    top: 25%;
+    left: 2%;
 }
 
-.recipe-card img {
-    width: 100%;
-    max-height: 230px;
-    object-fit: cover;
-    border-radius: 12px;
-    margin-bottom: 12px;
+.doodle-two {
+    top: 65%;
+    right: 3%;
+    animation-delay: 1s;
 }
 
-.recipe-card h3 {
-    color: #a84e2d;
-    margin-bottom: 8px;
+.doodle-three {
+    top: 45%;
+    right: 2%;
+    animation-delay: 2s;
 }
 
-.recipe-card p {
-    line-height: 1.7;
-    margin-bottom: 10px;
-    overflow-wrap: anywhere;
-}
-
-.recipe-card button {
-    margin: 5px 5px 0 0;
+.doodle-four {
+    bottom: 8%;
+    left: 3%;
+    animation-delay: 1.5s;
 }
 
 footer {
     text-align: center;
-    padding: 25px;
-    color: #947c6c;
+    padding: 30px 15px;
+    margin-top: 40px;
+    background: #ffe8df;
+    color: #98766b;
+    line-height: 2;
 }
 
-@media (max-width: 600px) {
-    header h1 {
-        font-size: 30px;
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-14px) rotate(5deg);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
     }
 
-    .hero h2 {
-        font-size: 23px;
+    nav {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
     }
 
-    .add-recipe, .recipes {
-        padding: 18px;
+    .hero {
+        padding: 35px 25px;
+    }
+
+    .hero-decoration {
+        font-size: 65px;
+    }
+
+    .add-recipe, .recipes, .favorites {
+        padding: 20px;
     }
 }
