@@ -256,3 +256,37 @@ document.querySelectorAll(".filter-chip").forEach(button => {
 
 // Initial load
 loadRecipes();
+
+// Navigation tab switching
+const navTabs = document.querySelectorAll(".nav-tab");
+const tabPages = document.querySelectorAll(".tab-page");
+
+function showTab(tabName) {
+    tabPages.forEach(page => {
+        page.classList.toggle("active", page.id === tabName);
+    });
+
+    navTabs.forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.tab === tabName);
+    });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// Navigation buttons
+navTabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+        showTab(tab.dataset.tab);
+    });
+});
+
+// Explore button on Home
+document.querySelectorAll("[data-go]").forEach(button => {
+    button.addEventListener("click", () => {
+        showTab(button.dataset.go);
+    });
+});
+
