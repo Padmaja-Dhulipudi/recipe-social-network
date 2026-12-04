@@ -1,89 +1,32 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RecipeHub | A Little Kitchen of Joy</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-</head>
-<body>
+<form id="recipeForm">
+    <input type="text" id="recipeName" placeholder="Recipe name..." required>
+    <input type="text" id="category" placeholder="Category (Breakfast, Dessert...)" required>
+    <input type="text" id="image" placeholder="Food image URL (optional)">
 
-    <div class="doodle doodle-one">🍓</div>
-    <div class="doodle doodle-two">🍒</div>
-    <div class="doodle doodle-three">✨</div>
-    <div class="doodle doodle-four">🌷</div>
+    <textarea id="ingredients" placeholder="What ingredients do we need?" required></textarea>
+    <textarea id="instructions" placeholder="How do we make it?" required></textarea>
 
-    <header class="navbar">
-        <a href="#" class="logo">🍓 RecipeHub</a>
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#explore">Explore</a>
-            <a href="#favorites">Favorites ♡</a>
-        </nav>
-    </header>
+    <div class="special-heading">
+        <span>✨ CHEF'S SPECIAL</span>
+        <p>Add a little magic to your recipe!</p>
+    </div>
 
-    <main class="container">
+    <textarea id="story" placeholder="💌 A little story behind this recipe..."></textarea>
 
-        <section class="hero" id="home">
-            <div class="hero-text">
-                <span class="eyebrow">A LITTLE KITCHEN OF JOY ✨</span>
-                <h1>Good food,<br>happy hearts.</h1>
-                <p>Discover lovely recipes, share your kitchen stories, and make every meal special.</p>
-                <a href="#explore" class="hero-button">Explore Recipes →</a>
-            </div>
-            <div class="hero-decoration">🍰</div>
-        </section>
+    <textarea id="chefSecret" placeholder="👩‍🍳 Chef's secret tip..."></textarea>
 
-        <section class="add-recipe" id="share">
-            <h2>♡ Share something delicious</h2>
-            <p class="section-description">Every recipe has a little story. Share yours!</p>
+    <label for="difficulty">⭐ Difficulty level</label>
+    <select id="difficulty">
+        <option value="Easy">Easy</option>
+        <option value="Medium">Medium</option>
+        <option value="Hard">Hard</option>
+    </select>
 
-            <form id="recipeForm">
-                <input type="text" id="recipeName" placeholder="Recipe name..." required>
-                <input type="text" id="category" placeholder="Category (Breakfast, Dessert...)" required>
-                <input type="text" id="image" placeholder="Food image URL (optional)">
-                <textarea id="ingredients" placeholder="What ingredients do we need?" required></textarea>
-                <textarea id="instructions" placeholder="How do we make it?" required></textarea>
-                <button type="submit" class="primary-button">Add to my cookbook ♡</button>
-            </form>
-        </section>
+    <input type="text" id="prepTime" placeholder="⏱️ Preparation time (e.g. 20 minutes)">
+    <input type="text" id="cookTime" placeholder="🔥 Cooking time (e.g. 25 minutes)">
+    <input type="text" id="servings" placeholder="🍽️ Servings (e.g. 6 rolls)">
+    <input type="text" id="pairing" placeholder="☕ Perfect pairing (e.g. hot chocolate)">
 
-        <section class="recipes" id="explore">
-            <div class="section-heading">
-                <div>
-                    <span class="eyebrow">MADE WITH LOVE</span>
-                    <h2>Explore the kitchen 🍰</h2>
-                </div>
-            </div>
-
-            <input type="text" id="search" placeholder="🔍 Find your next favourite recipe...">
-
-            <div class="filter-chips">
-                <button class="filter-chip active" data-category="All">All recipes</button>
-                <button class="filter-chip" data-category="Breakfast">Breakfast</button>
-                <button class="filter-chip" data-category="Lunch">Lunch</button>
-                <button class="filter-chip" data-category="Dinner">Dinner</button>
-                <button class="filter-chip" data-category="Dessert">Dessert</button>
-            </div>
-
-            <div id="recipeList" class="recipe-grid"></div>
-        </section>
-
-        <section class="favorites" id="favorites">
-            <span class="eyebrow">SAVED WITH LOVE</span>
-            <h2>My little favourites 💗</h2>
-            <div id="favoriteList" class="recipe-grid"></div>
-        </section>
-
-    </main>
-
-    <footer>
-        <p>Made with strawberries, sugar & lots of love 🍓</p>
-        <p>© 2026 RecipeHub</p>
-    </footer>
-
-    <script src="script.js"></script>
-</body>
-</html>
+    <button type="submit" class="primary-button">Add to my cookbook ♡</button>
+</form>
