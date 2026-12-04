@@ -1,0 +1,14 @@
+
+{
+  "name": "recipe-social-network",
+  "version": "1.0.0",
+  "description": "A social platform to discover, create and share delicious recipes",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  }
+}
