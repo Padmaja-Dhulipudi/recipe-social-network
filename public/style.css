@@ -347,6 +347,76 @@ footer {
         font-size: 65px;
     }
 
+/* Chef's Special styling */
+.special-heading {
+    background: linear-gradient(135deg, #ffe3e8, #fff1d6);
+    padding: 18px;
+    border-radius: 16px;
+    margin: 20px 0 10px;
+    border: 1px dashed #e9a3ad;
+}
+
+.special-heading span {
+    color: #a34f62;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.special-heading p {
+    color: #795d55;
+    margin: 6px 0 0;
+    font-size: 13px;
+}
+
+#recipeForm select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ead8ce;
+    border-radius: 12px;
+    background: #fffdf8;
+    color: #59443c;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+#recipeForm label {
+    color: #795d55;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.chef-special {
+    background: linear-gradient(135deg, #fff3e9, #fce8ef);
+    border: 1px solid #f1d3d6;
+    border-radius: 15px;
+    padding: 16px;
+    margin: 16px 0;
+}
+
+.chef-special h4 {
+    color: #a34f62;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    margin: 0 0 12px;
+}
+
+.chef-special p {
+    color: #59443c;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 9px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #e8c6c5;
+}
+
+.chef-special p:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+
     .add-recipe, .recipes, .favorites {
         padding: 20px;
     }
