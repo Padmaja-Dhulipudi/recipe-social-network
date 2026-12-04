@@ -417,6 +417,95 @@ footer {
 }
 
 
+/* Main navigation tabs */
+.main-tabs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-tab {
+    border: none;
+    background: transparent;
+    color: #795d55;
+    padding: 11px 17px;
+    border-radius: 25px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-tab:hover {
+    background: #ffe5e9;
+    transform: translateY(-2px);
+}
+
+.nav-tab.active {
+    background: #f6a6b2;
+    color: white;
+    box-shadow: 0 4px 12px rgba(246, 166, 178, 0.25);
+}
+
+/* Show only the selected page */
+.tab-page {
+    display: none;
+    animation: tabAppear 0.4s ease;
+}
+
+.tab-page.active {
+    display: block;
+}
+
+@keyframes tabAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.home-welcome {
+    background: linear-gradient(135deg, #fff0e7, #fce5ed);
+    padding: 35px;
+    margin-top: 30px;
+    border-radius: 22px;
+    text-align: center;
+}
+
+.home-welcome h2 {
+    color: #a34f62;
+    font-family: 'Playfair Display', serif;
+}
+
+.home-welcome p {
+    color: #795d55;
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .main-tabs {
+        width: 100%;
+        justify-content: center;
+        gap: 3px;
+    }
+
+    .nav-tab {
+        padding: 10px 9px;
+        font-size: 12px;
+    }
+}
+
+
+
     .add-recipe, .recipes, .favorites {
         padding: 20px;
     }
