@@ -8,18 +8,58 @@ let allRecipes = [];
 let activeCategory = "All";
 let favorites = JSON.parse(localStorage.getItem("recipeFavorites") || "[]");
 
+// Switch navigation tabs
+function showTab(tabName) {
+    const tabPages = document.querySelectorAll(".tab-page");
+    const navTabs = document.querySelectorAll(".nav-tab");
+
+    tabPages.forEach(page => {
+        page.classList.toggle("active", page.id === tabName);
+    });
+
+    navTabs.forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.tab === tabName);
+    });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// Navigation button clicks
+document.addEventListener("click", event => {
+    const navButton = event.target.closest(".nav-tab");
+    const goButton = event.target.closest("[data-go]");
+
+    if (navButton) {
+        showTab(navButton.dataset.tab);
+    }
+
+    if (goButton) {
+        showTab(goButton.dataset.go);
+    }
+});
+
 // Load recipes
 async function loadRecipes() {
     try {
         const response = await fetch("/api/recipes");
 
-        if (!response.ok) throw new Error("Could not load recipes");
+        if (!response.ok) {
+            throw new Error("Could not load recipes");
+        }
 
         allRecipes = await response.json();
         renderRecipes();
+
     } catch (error) {
-        recipeList.textContent = "Unable to load recipes. Please try again.";
         console.error(error);
+
+        if (recipeList) {
+            recipeList.textContent =
+                "Unable to load recipes. Please try again.";
+        }
     }
 }
 
@@ -46,14 +86,16 @@ function createRecipeCard(recipe) {
     details.hidden = true;
 
     const ingredients = document.createElement("p");
-    ingredients.textContent = "🥕 Ingredients: " + recipe.ingredients;
+    ingredients.textContent =
+        "🥕 Ingredients: " + recipe.ingredients;
 
     const instructions = document.createElement("p");
-    instructions.textContent = "👩‍🍳 Instructions: " + recipe.instructions;
+    instructions.textContent =
+        "👩‍🍳 Instructions: " + recipe.instructions;
 
     details.append(ingredients, instructions);
 
-    // Chef's Special section
+    // Chef's Special
     const special = document.createElement("div");
     special.className = "chef-special";
 
@@ -82,16 +124,19 @@ function createRecipeCard(recipe) {
 
     details.appendChild(special);
 
+    // Expand recipe
     const expandButton = document.createElement("button");
     expandButton.textContent = "View Recipe ↓";
 
     expandButton.onclick = () => {
         details.hidden = !details.hidden;
+
         expandButton.textContent = details.hidden
             ? "View Recipe ↓"
             : "Hide Recipe ↑";
     };
 
+    // Like recipe
     const likeButton = document.createElement("button");
     likeButton.textContent = "♡ " + (recipe.likes || 0);
 
@@ -104,19 +149,22 @@ function createRecipeCard(recipe) {
                 { method: "POST" }
             );
 
-            if (!response.ok) throw new Error("Like failed");
+            if (!response.ok) {
+                throw new Error("Like failed");
+            }
 
             await loadRecipes();
+
         } catch (error) {
             alert("Unable to like recipe.");
             likeButton.disabled = false;
         }
     };
 
+    // Favourite recipe
     const favoriteButton = document.createElement("button");
-    const isFavorite = favorites.includes(recipe._id);
 
-    favoriteButton.textContent = isFavorite
+    favoriteButton.textContent = favorites.includes(recipe._id)
         ? "💗 Saved"
         : "♡ Save";
 
@@ -138,6 +186,8 @@ function createRecipeCard(recipe) {
 
 // Display recipes
 function renderRecipes() {
+    if (!recipeList || !searchInput) return;
+
     const query = searchInput.value.toLowerCase();
 
     const filteredRecipes = allRecipes.filter(recipe => {
@@ -147,7 +197,8 @@ function renderRecipes() {
 
         const matchesCategory =
             activeCategory === "All" ||
-            recipe.category.toLowerCase() === activeCategory.toLowerCase();
+            recipe.category.toLowerCase() ===
+            activeCategory.toLowerCase();
 
         return matchesSearch && matchesCategory;
     });
@@ -155,7 +206,8 @@ function renderRecipes() {
     recipeList.innerHTML = "";
 
     if (filteredRecipes.length === 0) {
-        recipeList.textContent = "No recipes found. Try another search! 🍓";
+        recipeList.textContent =
+            "No recipes found. Try another search! 🍓";
     }
 
     filteredRecipes.forEach(recipe => {
@@ -173,12 +225,18 @@ function toggleFavorite(id) {
         favorites.push(id);
     }
 
-    localStorage.setItem("recipeFavorites", JSON.stringify(favorites));
+    localStorage.setItem(
+        "recipeFavorites",
+        JSON.stringify(favorites)
+    );
+
     renderRecipes();
 }
 
 // Display favourites
 function renderFavorites() {
+    if (!favoriteList) return;
+
     favoriteList.innerHTML = "";
 
     const favoriteRecipes = allRecipes.filter(recipe =>
@@ -186,7 +244,8 @@ function renderFavorites() {
     );
 
     if (favoriteRecipes.length === 0) {
-        favoriteList.textContent = "Your cookbook is waiting for favourites! 💗";
+        favoriteList.textContent =
+            "Your cookbook is waiting for favourites! 💗";
         return;
     }
 
@@ -196,50 +255,53 @@ function renderFavorites() {
 }
 
 // Add a recipe
-recipeForm.addEventListener("submit", async event => {
-    event.preventDefault();
+if (recipeForm) {
+    recipeForm.addEventListener("submit", async event => {
+        event.preventDefault();
 
-    const recipe = {
-        name: document.getElementById("recipeName").value.trim(),
-        category: document.getElementById("category").value.trim(),
-        image: document.getElementById("image").value.trim(),
-        ingredients: document.getElementById("ingredients").value.trim(),
-        instructions: document.getElementById("instructions").value.trim(),
+        const recipe = {
+            name: document.getElementById("recipeName").value.trim(),
+            category: document.getElementById("category").value.trim(),
+            image: document.getElementById("image").value.trim(),
+            ingredients: document.getElementById("ingredients").value.trim(),
+            instructions: document.getElementById("instructions").value.trim(),
+            story: document.getElementById("story").value.trim(),
+            chefSecret: document.getElementById("chefSecret").value.trim(),
+            difficulty: document.getElementById("difficulty").value,
+            prepTime: document.getElementById("prepTime").value.trim(),
+            cookTime: document.getElementById("cookTime").value.trim(),
+            servings: document.getElementById("servings").value.trim(),
+            pairing: document.getElementById("pairing").value.trim()
+        };
 
-        story: document.getElementById("story").value.trim(),
-        chefSecret: document.getElementById("chefSecret").value.trim(),
-        difficulty: document.getElementById("difficulty").value,
-        prepTime: document.getElementById("prepTime").value.trim(),
-        cookTime: document.getElementById("cookTime").value.trim(),
-        servings: document.getElementById("servings").value.trim(),
-        pairing: document.getElementById("pairing").value.trim()
-    };
+        try {
+            const response = await fetch("/api/recipes", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(recipe)
+            });
 
-    try {
-        const response = await fetch("/api/recipes", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(recipe)
-        });
+            if (!response.ok) {
+                throw new Error("Unable to save recipe");
+            }
 
-        if (!response.ok) throw new Error("Unable to save recipe");
+            recipeForm.reset();
+            await loadRecipes();
+            showTab("explore");
 
-        recipeForm.reset();
-        await loadRecipes();
-
-        document.getElementById("explore").scrollIntoView({
-            behavior: "smooth"
-        });
-    } catch (error) {
-        alert("Unable to save recipe. Please try again.");
-        console.error(error);
-    }
-});
+        } catch (error) {
+            alert("Unable to save recipe. Please try again.");
+            console.error(error);
+        }
+    });
+}
 
 // Search
-searchInput.addEventListener("input", renderRecipes);
+if (searchInput) {
+    searchInput.addEventListener("input", renderRecipes);
+}
 
 // Category filters
 document.querySelectorAll(".filter-chip").forEach(button => {
@@ -254,39 +316,5 @@ document.querySelectorAll(".filter-chip").forEach(button => {
     });
 });
 
-// Initial load
+// Load recipes when the page opens
 loadRecipes();
-
-// Navigation tab switching
-const navTabs = document.querySelectorAll(".nav-tab");
-const tabPages = document.querySelectorAll(".tab-page");
-
-function showTab(tabName) {
-    tabPages.forEach(page => {
-        page.classList.toggle("active", page.id === tabName);
-    });
-
-    navTabs.forEach(tab => {
-        tab.classList.toggle("active", tab.dataset.tab === tabName);
-    });
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-}
-
-// Navigation buttons
-navTabs.forEach(tab => {
-    tab.addEventListener("click", () => {
-        showTab(tab.dataset.tab);
-    });
-});
-
-// Explore button on Home
-document.querySelectorAll("[data-go]").forEach(button => {
-    button.addEventListener("click", () => {
-        showTab(button.dataset.go);
-    });
-});
-
