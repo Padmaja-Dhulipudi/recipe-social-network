@@ -53,6 +53,35 @@ function createRecipeCard(recipe) {
 
     details.append(ingredients, instructions);
 
+    // Chef's Special section
+    const special = document.createElement("div");
+    special.className = "chef-special";
+
+    const specialTitle = document.createElement("h4");
+    specialTitle.textContent = "✨ Chef's Special";
+
+    special.appendChild(specialTitle);
+
+    const specialFields = [
+        ["💌 A Little Story", recipe.story],
+        ["👩‍🍳 Chef's Secret", recipe.chefSecret],
+        ["⭐ Difficulty", recipe.difficulty],
+        ["⏱️ Preparation Time", recipe.prepTime],
+        ["🔥 Cooking Time", recipe.cookTime],
+        ["🍽️ Servings", recipe.servings],
+        ["☕ Perfect Pairing", recipe.pairing]
+    ];
+
+    specialFields.forEach(([label, value]) => {
+        if (value) {
+            const paragraph = document.createElement("p");
+            paragraph.textContent = label + ": " + value;
+            special.appendChild(paragraph);
+        }
+    });
+
+    details.appendChild(special);
+
     const expandButton = document.createElement("button");
     expandButton.textContent = "View Recipe ↓";
 
@@ -175,7 +204,15 @@ recipeForm.addEventListener("submit", async event => {
         category: document.getElementById("category").value.trim(),
         image: document.getElementById("image").value.trim(),
         ingredients: document.getElementById("ingredients").value.trim(),
-        instructions: document.getElementById("instructions").value.trim()
+        instructions: document.getElementById("instructions").value.trim(),
+
+        story: document.getElementById("story").value.trim(),
+        chefSecret: document.getElementById("chefSecret").value.trim(),
+        difficulty: document.getElementById("difficulty").value,
+        prepTime: document.getElementById("prepTime").value.trim(),
+        cookTime: document.getElementById("cookTime").value.trim(),
+        servings: document.getElementById("servings").value.trim(),
+        pairing: document.getElementById("pairing").value.trim()
     };
 
     try {
