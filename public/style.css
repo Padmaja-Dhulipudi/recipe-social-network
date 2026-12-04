@@ -1,0 +1,155 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fff9f3;
+    color: #392b25;
+}
+
+header {
+    text-align: center;
+    padding: 35px 20px;
+    background: linear-gradient(135deg, #ff875e, #ffb36b);
+    color: white;
+}
+
+header h1 {
+    font-size: 38px;
+    margin-bottom: 5px;
+}
+
+header p {
+    font-size: 15px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.hero {
+    text-align: center;
+    padding: 45px 20px;
+    background: #ffe8d8;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.hero h2 {
+    font-size: 28px;
+    color: #a84e2d;
+    margin-bottom: 10px;
+}
+
+.add-recipe, .recipes {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px #65452a12;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #a84e2d;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #ead8ca;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: #ff875e;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+button {
+    background: #f07850;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #d95d38;
+    transform: translateY(-2px);
+}
+
+#search {
+    margin-bottom: 20px;
+}
+
+.recipe-card {
+    background: #fff9f3;
+    padding: 18px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    border: 1px solid #f1dfd2;
+}
+
+.recipe-card img {
+    width: 100%;
+    max-height: 230px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.recipe-card h3 {
+    color: #a84e2d;
+    margin-bottom: 8px;
+}
+
+.recipe-card p {
+    line-height: 1.7;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.recipe-card button {
+    margin: 5px 5px 0 0;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #947c6c;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 30px;
+    }
+
+    .hero h2 {
+        font-size: 23px;
+    }
+
+    .add-recipe, .recipes {
+        padding: 18px;
+    }
+}
