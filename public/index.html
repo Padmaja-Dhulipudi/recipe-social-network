@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecipeHub | Share Your Taste</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🍳 RecipeHub</h1>
+        <p>Discover. Cook. Share.</p>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>What's Cooking Today?</h2>
+            <p>Discover delicious recipes and share your favourite dishes!</p>
+        </section>
+
+        <section class="add-recipe">
+            <h2>Share Your Recipe</h2>
+
+            <form id="recipeForm">
+                <input type="text" id="recipeName"
+                    placeholder="Recipe name" required>
+
+                <input type="text" id="category"
+                    placeholder="Category (Breakfast, Lunch, Dessert...)" required>
+
+                <input type="text" id="image"
+                    placeholder="Food image URL">
+
+                <textarea id="ingredients"
+                    placeholder="Enter ingredients" required></textarea>
+
+                <textarea id="instructions"
+                    placeholder="Enter cooking instructions" required></textarea>
+
+                <button type="submit">Share Recipe</button>
+            </form>
+        </section>
+
+        <section class="recipes">
+            <h2>Explore Recipes ❤️</h2>
+            <input type="text" id="search"
+                placeholder="Search recipes...">
+
+            <div id="recipeList"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Made with ❤️ for food lovers | RecipeHub</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
