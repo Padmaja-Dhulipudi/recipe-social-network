@@ -27,19 +27,40 @@ app.get("/api/recipes", async (req, res) => {
 // Add a recipe
 app.post("/api/recipes", async (req, res) => {
     try {
-        const { name, category, image, ingredients, instructions } = req.body;
+        const {
+            name,
+            category,
+            image,
+            ingredients,
+            instructions,
+            story,
+            chefSecret,
+            difficulty,
+            prepTime,
+            cookTime,
+            servings,
+            pairing
+        } = req.body;
 
         const recipe = new Recipe({
             name,
             category,
             image,
             ingredients,
-            instructions
+            instructions,
+            story,
+            chefSecret,
+            difficulty,
+            prepTime,
+            cookTime,
+            servings,
+            pairing
         });
 
         await recipe.save();
         res.status(201).json(recipe);
     } catch (error) {
+        console.error("Recipe save error:", error);
         res.status(400).json({ message: "Unable to save recipe" });
     }
 });
