@@ -27,18 +27,53 @@
 </header>
 
 
-    <main class="container">
+    
+<main class="container">
 
-        <section class="hero" id="home">
+    <!-- HOME TAB -->
+    <section class="tab-page active" id="home">
+        <section class="hero">
             <div class="hero-text">
                 <span class="eyebrow">A LITTLE KITCHEN OF JOY ✨</span>
                 <h1>Good food,<br>happy hearts.</h1>
                 <p>Discover lovely recipes, share your kitchen stories, and make every meal special.</p>
-                <a href="#explore" class="hero-button">Explore Recipes →</a>
+                <button class="hero-button" data-go="explore">Explore Recipes →</button>
             </div>
             <div class="hero-decoration">🍰</div>
         </section>
 
+        <section class="home-welcome">
+            <h2>Welcome to your happy kitchen! 🍓</h2>
+            <p>A little place to discover, create and save delicious memories.</p>
+        </section>
+    </section>
+
+    <!-- EXPLORE TAB -->
+    <section class="tab-page" id="explore">
+        <section class="recipes">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">MADE WITH LOVE</span>
+                    <h2>Explore the kitchen 🍰</h2>
+                </div>
+            </div>
+
+            <input type="text" id="search" placeholder="🔍 Find your next favourite recipe...">
+
+            <div class="filter-chips">
+                <button class="filter-chip active" data-category="All">All recipes</button>
+                <button class="filter-chip" data-category="Breakfast">Breakfast</button>
+                <button class="filter-chip" data-category="Lunch">Lunch</button>
+                <button class="filter-chip" data-category="Dinner">Dinner</button>
+                <button class="filter-chip" data-category="Dessert">Dessert</button>
+            </div>
+
+            <div id="recipeList" class="recipe-grid"></div>
+        </section>
+    </section>
+
+    <!-- MY KITCHEN TAB -->
+    <section class="tab-page" id="kitchen">
         <section class="add-recipe" id="share">
             <h2>♡ Share something delicious</h2>
             <p class="section-description">Every recipe has a little story. Share yours!</p>
@@ -65,34 +100,13 @@
                     <option value="Hard">Hard</option>
                 </select>
 
-                <input type="text" id="prepTime" placeholder="⏱️ Preparation time (e.g. 20 minutes)">
-                <input type="text" id="cookTime" placeholder="🔥 Cooking time (e.g. 25 minutes)">
-                <input type="text" id="servings" placeholder="🍽️ Servings (e.g. 6 rolls)">
-                <input type="text" id="pairing" placeholder="☕ Perfect pairing (e.g. hot chocolate)">
+                <input type="text" id="prepTime" placeholder="⏱️ Preparation time">
+                <input type="text" id="cookTime" placeholder="🔥 Cooking time">
+                <input type="text" id="servings" placeholder="🍽️ Servings">
+                <input type="text" id="pairing" placeholder="☕ Perfect pairing">
 
                 <button type="submit" class="primary-button">Add to my cookbook ♡</button>
             </form>
-        </section>
-
-        <section class="recipes" id="explore">
-            <div class="section-heading">
-                <div>
-                    <span class="eyebrow">MADE WITH LOVE</span>
-                    <h2>Explore the kitchen 🍰</h2>
-                </div>
-            </div>
-
-            <input type="text" id="search" placeholder="🔍 Find your next favourite recipe...">
-
-            <div class="filter-chips">
-                <button class="filter-chip active" data-category="All">All recipes</button>
-                <button class="filter-chip" data-category="Breakfast">Breakfast</button>
-                <button class="filter-chip" data-category="Lunch">Lunch</button>
-                <button class="filter-chip" data-category="Dinner">Dinner</button>
-                <button class="filter-chip" data-category="Dessert">Dessert</button>
-            </div>
-
-            <div id="recipeList" class="recipe-grid"></div>
         </section>
 
         <section class="favorites" id="favorites">
@@ -100,6 +114,9 @@
             <h2>My little favourites 💗</h2>
             <div id="favoriteList" class="recipe-grid"></div>
         </section>
+    </section>
+
+</main>
 
     </main>
 
